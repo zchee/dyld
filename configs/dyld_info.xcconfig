@@ -30,8 +30,7 @@ LD_RUNPATH_SEARCH_PATHS                              =
 LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]                 = @executable_path/../lib/
 LD_RUNPATH_SEARCH_PATHS[config=Debug][sdk=macosx*]   = @executable_path/../lib/ /var/select/developer_dir/Toolchains/XcodeDefault.xctoolchain/usr/lib/
 
-OTHER_LDFLAGS = $(inherited) -lCrashReporterClient
+OTHER_LDFLAGS = $(inherited)
 
 // TODO: Clean these up.  They were moved from the build settings
 LIBRARY_SEARCH_PATHS = $(TOOLCHAIN_DIR)/usr/lib/
-

@@ -33,12 +33,23 @@
 #include <sstream>
 #include <iostream>
 #include <cinttypes>
+#include <cstdio>
 #include <dlfcn.h>
 #include <unistd.h>
 #include <stdint.h>
 #include <termios.h>
 #include <sys/ioctl.h>
-#include <libutil.h>
+
+#if !__has_include(<ktrace/session.h>)
+int main(int argc, char* argv[])
+{
+    (void)argc;
+    (void)argv;
+    fprintf(stderr, "dyld_usage is unavailable: this SDK does not include private ktrace headers.\n");
+    return 1;
+}
+#else
+
 #include <ktrace/session.h>
 #include <dispatch/dispatch.h>
 #include <sys/kdebug_private.h>
@@ -946,3 +957,5 @@ main(int argc, char *argv[])
 
     return 0;
 }
+
+#endif /* __has_include(<ktrace/session.h>) */

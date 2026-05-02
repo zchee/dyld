@@ -1999,6 +1999,7 @@
 				MachOLayout.cpp,
 				MachOLoaded.cpp,
 				TargetPolicy.cpp,
+				Utilities.cpp,
 			);
 			target = C14965DF22BDCF6800568D15 /* dyld_app_cache_util */;
 		};

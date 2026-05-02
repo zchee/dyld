@@ -70,7 +70,9 @@
 
 using mach_o::UnsafeHeader;
 
+#if __has_include(<CrashReporterClient.h>)
 asm(".linker_option \"-lCrashReporterClient\"");
+#endif
 
 namespace dsc_extractor
 {
@@ -1127,5 +1129,4 @@ int main(int argc, const char* argv[])
 #endif
 
 #endif // !TARGET_OS_EXCLAVEKIT
-
 

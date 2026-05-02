@@ -32,4 +32,4 @@ INSTALL_PATH                            = $(DYLD_INFO_INSTALL_PATH_VALUE)
 MAN_INSTALL_PATH                        = /usr/local/share/man/man1/
 MAN_INSTALL_PATH[sdk=macosx*]           = $(TOOLCHAIN_INSTALL_DIR)/usr/share/man/man1/
 
-OTHER_LDFLAGS = $(inherited) -lCrashReporterClient
+OTHER_LDFLAGS = $(inherited)

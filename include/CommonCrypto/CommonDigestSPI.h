@@ -31,6 +31,7 @@
 #include <CommonCrypto/CommonDigest.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdlib.h>
 
 #ifdef __cplusplus
 extern "C" {
@@ -41,6 +42,94 @@ enum {
     kCCDigestSHA1   = 1,
     kCCDigestSHA256 = 2,
 };
+
+typedef struct {
+    uint32_t digestType;
+    union {
+        CC_SHA1_CTX   sha1;
+        CC_SHA256_CTX sha256;
+    } state;
+} *CCDigestRef;
+
+static inline size_t CCDigestGetOutputSize(uint32_t digestType)
+{
+    switch ( digestType ) {
+        case kCCDigestSHA1:
+            return CC_SHA1_DIGEST_LENGTH;
+        case kCCDigestSHA256:
+            return CC_SHA256_DIGEST_LENGTH;
+        default:
+            return 0;
+    }
+}
+
+static inline CCDigestRef CCDigestCreate(uint32_t digestType)
+{
+    CCDigestRef digestRef = (CCDigestRef)calloc(1, sizeof(*digestRef));
+    if ( digestRef == NULL )
+        return NULL;
+
+    digestRef->digestType = digestType;
+    switch ( digestType ) {
+        case kCCDigestSHA1:
+            CC_SHA1_Init(&digestRef->state.sha1);
+            break;
+        case kCCDigestSHA256:
+            CC_SHA256_Init(&digestRef->state.sha256);
+            break;
+        default:
+            free(digestRef);
+            return NULL;
+    }
+    return digestRef;
+}
+
+static inline int CCDigestUpdate(CCDigestRef digestRef, const void* data, size_t len)
+{
+    if ( digestRef == NULL )
+        return -1;
+
+    const uint8_t* bytes = (const uint8_t*)data;
+    while ( len != 0 ) {
+        CC_LONG chunk = (len > UINT32_MAX) ? UINT32_MAX : (CC_LONG)len;
+        switch ( digestRef->digestType ) {
+            case kCCDigestSHA1:
+                CC_SHA1_Update(&digestRef->state.sha1, bytes, chunk);
+                break;
+            case kCCDigestSHA256:
+                CC_SHA256_Update(&digestRef->state.sha256, bytes, chunk);
+                break;
+            default:
+                return -1;
+        }
+        bytes += chunk;
+        len -= chunk;
+    }
+    return 0;
+}
+
+static inline int CCDigestFinal(CCDigestRef digestRef, uint8_t* digest)
+{
+    if ( (digestRef == NULL) || (digest == NULL) )
+        return -1;
+
+    switch ( digestRef->digestType ) {
+        case kCCDigestSHA1:
+            CC_SHA1_Final(digest, &digestRef->state.sha1);
+            break;
+        case kCCDigestSHA256:
+            CC_SHA256_Final(digest, &digestRef->state.sha256);
+            break;
+        default:
+            return -1;
+    }
+    return 0;
+}
+
+static inline void CCDigestDestroy(CCDigestRef digestRef)
+{
+    free(digestRef);
+}
 
 static inline void CCDigest(uint32_t digestType, const void* data, size_t len, uint8_t* digest)
 {

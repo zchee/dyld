@@ -7,10 +7,11 @@
 #include <libproc.h>
 #include <mach/mach_init.h>
 #include <mach/mach_types.h>
-#include <System/sys/proc.h>
 #include <uuid/uuid.h>
 
 #include <mach-o/dyld_introspection.h>
+
+extern "C" kern_return_t task_read_for_pid(mach_port_t target_tport, int pid, task_t* t);
 
 static void usage()
 {
@@ -280,5 +281,3 @@ int main(int argc, const char* argv[], const char* envp[], const char* apple[])
 
     return 0;
 }
-
-
