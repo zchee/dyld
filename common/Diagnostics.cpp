@@ -25,6 +25,8 @@
 #include <limits.h>
 #include <stdint.h>
 #include <stdio.h>
+#include <stdarg.h>
+#include <stdlib.h>
 #include <string.h>
 #include <assert.h>
 #include <TargetConditionals.h>
@@ -33,7 +35,19 @@
   extern "C" void abort_report_np(const char* format, ...) __attribute__((noreturn,format(printf, 1, 2)));
 #else
   #include <_simple.h>
-  #include <libc_private.h>
+  #if __has_include(<libc_private.h>)
+    #include <libc_private.h>
+  #else
+    static void abort_report_np(const char* format, ...) __attribute__((noreturn,format(printf, 1, 2)));
+    static void abort_report_np(const char* format, ...)
+    {
+        va_list list;
+        va_start(list, format);
+        vfprintf(stderr, format, list);
+        va_end(list);
+        abort();
+    }
+  #endif
 #endif
 #if BUILDING_CACHE_BUILDER || BUILDING_UNIT_TESTS || BUILDING_CACHE_BUILDER_UNIT_TESTS
   #include <mach/mach_time.h> // mach_absolute_time()

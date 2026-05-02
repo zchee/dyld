@@ -24,8 +24,7 @@
 #ifndef dyld_introspection_h
 #define dyld_introspection_h
 
-#include <Availability.h>
-#include <TargetConditionals.h>
+#include <mach-o/dyld_availability.h>
 #if !TARGET_OS_EXCLAVEKIT
 
 #include <mach/task.h>

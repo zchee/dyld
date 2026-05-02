@@ -23,7 +23,7 @@
 #ifndef _DYLD_PROCESS_INFO_
 #define _DYLD_PROCESS_INFO_
 
-#include <TargetConditionals.h>
+#include <mach-o/dyld_availability.h>
 #if !TARGET_OS_EXCLAVEKIT
   #include <dispatch/dispatch.h>
   #include <mach/mach.h>

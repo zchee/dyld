@@ -33,7 +33,9 @@
 #include <TargetConditionals.h>
 #if !TARGET_OS_EXCLAVEKIT
   #include <mach-o/reloc.h>
-  #include <libc_private.h>
+  #if __has_include(<libc_private.h>)
+    #include <libc_private.h>
+  #endif
 #endif // !TARGET_OS_EXCLAVEKIT
 
 #include "Image.h"

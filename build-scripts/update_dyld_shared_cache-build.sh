@@ -2,7 +2,7 @@ set -e # exit when any command fails
 set -v # verbose
 
 # override min macOS deployment target
-MACOSX_DEPLOYMENT_TARGET=13.0
+MACOSX_DEPLOYMENT_TARGET=14.0
 
 if [ "${RC_PURPLE}" = "" ]
 then

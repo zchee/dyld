@@ -28,8 +28,7 @@
 #include <stdbool.h>
 
 #include <mach-o/loader.h>
-#include <Availability.h>
-#include <TargetConditionals.h>
+#include <mach-o/dyld_availability.h>
 
 #if __cplusplus
 extern "C" {

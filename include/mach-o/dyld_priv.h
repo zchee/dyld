@@ -29,8 +29,7 @@
 #if __has_include(<unistd.h>)
 #include <unistd.h>
 #endif
-#include <Availability.h>
-#include <TargetConditionals.h>
+#include <mach-o/dyld_availability.h>
 #include <mach-o/dyld.h>
 #include <uuid/uuid.h>
 #include <dlfcn.h>
